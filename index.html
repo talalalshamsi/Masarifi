@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="مصاريفي">
+<meta name="robots" content="noindex, nofollow">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>مصاريفي</title>
+<style>
+:root{--bg:#f4f6f5;--card:#fff;--ink:#14201d;--mute:#6b7a76;--pri:#0f766e;--pri2:#ccebe7;--red:#c0392b;--amber:#b7791f;--line:#e3e8e6;--r:16px}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1412;--card:#16201d;--ink:#e8efed;--mute:#8fa09b;--pri:#2bb3a3;--pri2:#173a35;--line:#24312d;--red:#e5655a;--amber:#e0a84a}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"SF Arabic","Segoe UI",Tahoma,sans-serif}
+body{padding:env(safe-area-inset-top) 0 calc(76px + env(safe-area-inset-bottom))}
+header{padding:16px 18px 6px;display:flex;justify-content:space-between;align-items:center}
+header h1{font-size:22px;margin:0}
+.month{display:flex;gap:6px;align-items:center;color:var(--mute);font-size:14px}
+.month button{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:10px;width:32px;height:32px;font-size:16px}
+main{padding:8px 14px 80px}
+.card{background:var(--card);border-radius:var(--r);padding:14px;margin-bottom:12px;border:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px}
+.stat small{color:var(--mute);display:block;font-size:12px}
+.stat b{font-size:20px;display:block;margin-top:4px}
+.stat.big{grid-column:1/-1;background:var(--pri);color:#fff;border:0}
+.stat.big small{color:#d9f3ef}
+.bar{height:8px;background:rgba(255,255,255,.25);border-radius:8px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:#fff}
+h2{font-size:16px;margin:4px 0 10px}
+.row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);gap:10px}
+.row:last-child{border-bottom:0}
+.row .t{flex:1;min-width:0}
+.row .t div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .t small{color:var(--mute);font-size:12px}
+.amt{font-weight:700;white-space:nowrap}
+.tag{font-size:11px;padding:2px 8px;border-radius:20px;background:var(--pri2);color:var(--pri)}
+.tag.low{background:#fde8e6;color:var(--red)}
+.empty{color:var(--mute);text-align:center;padding:20px 0;font-size:14px}
+.btn{border:0;border-radius:12px;padding:12px 14px;font-size:15px;font-weight:600;background:var(--pri);color:#fff;width:100%}
+.btn.ghost{background:var(--pri2);color:var(--pri)}
+.btn.red{background:#fde8e6;color:var(--red)}
+.mini{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;min-width:36px;height:36px;font-size:15px;padding:0 10px}
+.mini.pri{background:var(--pri);color:#fff;border:0}
+.qty{display:flex;align-items:center;gap:6px}
+.qty span{min-width:28px;text-align:center;font-weight:700}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:6px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:6px 12px;font-size:13px;white-space:nowrap}
+.chip.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav button{flex:1;background:none;border:0;color:var(--mute);padding:8px 0 10px;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav button .ic{font-size:20px}
+nav button.on{color:var(--pri);font-weight:700}
+nav .badge{background:var(--red);color:#fff;border-radius:10px;font-size:10px;padding:0 5px;margin-right:2px}
+.fab{position:fixed;left:18px;bottom:calc(86px + env(safe-area-inset-bottom));width:56px;height:56px;border-radius:50%;background:var(--pri);color:#fff;border:0;font-size:28px;box-shadow:0 6px 18px rgba(0,0,0,.2);z-index:6}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;z-index:10}
+.sheet.show{display:flex}
+.sheet .in{background:var(--card);width:100%;border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));max-height:90vh;overflow:auto}
+label{display:block;font-size:13px;color:var(--mute);margin:10px 0 4px}
+input,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font-size:16px;font-family:inherit}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.acts{display:flex;gap:8px;margin-top:16px}
+.lock{position:fixed;inset:0;background:var(--bg);z-index:50;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.lock.show{display:flex}
+.lock input{width:180px;text-align:center;font-size:24px;letter-spacing:8px}
+.check{display:flex;align-items:center;gap:10px}
+.check input{width:22px;height:22px}
+.note{font-size:12px;color:var(--mute);line-height:1.6}
+.toast{position:fixed;top:calc(12px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;z-index:60;display:none}
+</style>
+</head>
+<body>
+
+<div class="lock" id="lock">
+  <div style="font-size:42px">🔒</div>
+  <div>أدخل الرمز</div>
+  <input id="pinIn" type="password" inputmode="numeric" maxlength="8" autocomplete="off">
+  <button class="btn" style="width:180px" onclick="unlock()">فتح</button>
+</div>
+
+<header>
+  <h1>مصاريفي</h1>
+  <div class="month">
+    <button onclick="shiftMonth(-1)">›</button>
+    <span id="monthLbl"></span>
+    <button onclick="shiftMonth(1)">‹</button>
+  </div>
+</header>
+
+<main id="view"></main>
+
+<button class="fab" id="fab" onclick="fabAction()">+</button>
+
+<nav id="nav">
+  <button data-v="home" class="on"><span class="ic">🏠</span>الرئيسية</button>
+  <button data-v="exp"><span class="ic">💳</span>المصاريف</button>
+  <button data-v="sup"><span class="ic">🧴</span>المستلزمات</button>
+  <button data-v="shop"><span class="ic">🛒</span><span>التسوق <span id="shopBadge"></span></span></button>
+  <button data-v="set"><span class="ic">⚙️</span>الإعدادات</button>
+</nav>
+
+<div class="sheet" id="sheet" onclick="if(event.target===this)closeSheet()"><div class="in" id="sheetIn"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const KEY='masarifi_v1';
+const DEF_CATS=['مستلزمات المنزل','بقالة','مطاعم','وقود','فواتير','تسوق','صحة','ترفيه','أخرى'];
+const SUP_CATS=['تنظيف','مطبخ','حمّام','غسيل','ورقيات','أخرى'];
+let S=load();
+let cur=new Date(); cur.setDate(1);
+let view='home', supFilter='الكل';
+
+function load(){
+  try{const d=JSON.parse(localStorage.getItem(KEY));if(d)return Object.assign(blank(),d)}catch(e){}
+  return blank();
+}
+function blank(){return{income:0,supBudget:0,cats:DEF_CATS.slice(),expenses:[],items:[],pin:null}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('تعذّر الحفظ')}}
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const fmt=n=>(Math.round((+n||0)*100)/100).toLocaleString('en-US',{maximumFractionDigits:2})+' د.إ';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ym=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const monthExp=()=>S.expenses.filter(e=>e.date.startsWith(ym(cur))).sort((a,b)=>b.date.localeCompare(a.date)||b.id.localeCompare(a.id));
+const lowItems=()=>S.items.filter(i=>(+i.qty)<=(+i.min));
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',1800)}
+
+function shiftMonth(n){cur.setMonth(cur.getMonth()+n);render()}
+
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{view=b.dataset.v;render();scrollTo(0,0)});
+
+function render(){
+  document.getElementById('monthLbl').textContent=cur.toLocaleDateString('ar-AE',{month:'long',year:'numeric'});
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===view));
+  const n=lowItems().length;document.getElementById('shopBadge').innerHTML=n?`<span class="badge">${n}</span>`:'';
+  document.getElementById('fab').style.display=(view==='exp'||view==='sup'||view==='home')?'block':'none';
+  document.querySelector('.month').style.visibility=(view==='home'||view==='exp')?'visible':'hidden';
+  document.getElementById('view').innerHTML={home,exp,sup,shop,set}[view]();
+}
+
+function fabAction(){view==='sup'?itemForm():expForm()}
+
+/* ---------- Home ---------- */
+function home(){
+  const ex=monthExp(), spent=ex.reduce((s,e)=>s+(+e.amount),0);
+  const supSpent=ex.filter(e=>e.cat==='مستلزمات المنزل').reduce((s,e)=>s+(+e.amount),0);
+  const left=S.income-spent, pct=S.income?Math.min(100,spent/S.income*100):0;
+  const byCat={};ex.forEach(e=>byCat[e.cat]=(byCat[e.cat]||0)+(+e.amount));
+  const cats=Object.entries(byCat).sort((a,b)=>b[1]-a[1]);
+  const low=lowItems();
+  return `
+  <div class="stats">
+    <div class="stat big"><small>المتبقي هذا الشهر</small><b>${S.income?fmt(left):'حدّد دخلك من الإعدادات'}</b>
+      ${S.income?`<div class="bar"><i style="width:${pct}%"></i></div><small style="margin-top:6px">صرفت ${Math.round(pct)}% من الدخل</small>`:''}</div>
+    <div class="stat"><small>المصروف</small><b>${fmt(spent)}</b></div>
+    <div class="stat"><small>المستلزمات${S.supBudget?' / '+fmt(S.supBudget):''}</small><b style="color:${S.supBudget&&supSpent>S.supBudget?'var(--red)':'inherit'}">${fmt(supSpent)}</b></div>
+  </div>
+  ${low.length?`<div class="card" style="margin-top:12px" onclick="view='shop';render()"><h2>⚠️ قربت تخلص (${low.length})</h2>
+    ${low.slice(0,4).map(i=>`<div class="row"><div class="t">${esc(i.name)}</div><span class="tag low">باقي ${i.qty} ${esc(i.unit||'')}</span></div>`).join('')}</div>`:''}
+  <div class="card" style="margin-top:12px"><h2>حسب الفئة</h2>
+    ${cats.length?cats.map(([c,v])=>`<div class="row"><div class="t">${esc(c)}<div class="bar" style="background:var(--line)"><i style="width:${spent?v/spent*100:0}%;background:var(--pri)"></i></div></div><span class="amt">${fmt(v)}</span></div>`).join(''):'<div class="empty">ما في مصاريف هالشهر</div>'}
+  </div>`;
+}
+
+/* ---------- Expenses ---------- */
+function exp(){
+  const ex=monthExp();
+  if(!ex.length)return '<div class="card"><div class="empty">ما سجّلت شي هالشهر. اضغط + عشان تضيف.</div></div>';
+  let html='',last='';
+  ex.forEach(e=>{
+    if(e.date!==last){if(last)html+='</div>';last=e.date;
+      html+=`<div class="card"><h2 style="color:var(--mute);font-size:13px">${new Date(e.date+'T12:00').toLocaleDateString('ar-AE',{weekday:'long',day:'numeric',month:'long'})}</h2>`}
+    html+=`<div class="row" onclick="expForm('${e.id}')"><div class="t"><div>${esc(e.note||e.cat)}</div><small>${esc(e.cat)}${e.pay?' · '+esc(e.pay):''}</small></div><span class="amt">${fmt(e.amount)}</span></div>`;
+  });
+  return html+'</div>';
+}
+function expForm(id){
+  const e=id?S.expenses.find(x=>x.id===id):{date:today(),cat:S.cats[0],amount:'',note:'',pay:'بطاقة'};
+  openSheet(`<h2>${id?'تعديل مصروف':'مصروف جديد'}</h2>
+    <label>المبلغ (د.إ)</label><input id="fA" type="number" inputmode="decimal" step="0.01" value="${esc(e.amount)}">
+    <label>البند</label><input id="fN" value="${esc(e.note)}" placeholder="مثلاً: كارفور">
+    <div class="two"><div><label>الفئة</label><select id="fC">${S.cats.map(c=>`<option ${c===e.cat?'selected':''}>${esc(c)}</option>`).join('')}</select></div>
+    <div><label>الدفع</label><select id="fP">${['بطاقة','Apple Pay','كاش','تحويل'].map(p=>`<option ${p===e.pay?'selected':''}>${p}</option>`).join('')}</select></div></div>
+    <label>التاريخ</label><input id="fD" type="date" value="${e.date}">
+    <div class="acts"><button class="btn" onclick="saveExp('${id||''}')">حفظ</button>${id?`<button class="btn red" style="width:auto" onclick="delExp('${id}')">حذف</button>`:''}</div>`);
+  if(!id)setTimeout(()=>document.getElementById('fA').focus(),250);
+}
+function saveExp(id){
+  const a=parseFloat(document.getElementById('fA').value);
+  if(!(a>0))return toast('اكتب المبلغ');
+  const o={amount:a,note:document.getElementById('fN').value.trim(),cat:document.getElementById('fC').value,pay:document.getElementById('fP').value,date:document.getElementById('fD').value||today()};
+  if(id)Object.assign(S.expenses.find(x=>x.id===id),o);else S.expenses.push({id:uid(),...o});
+  save();closeSheet();render();toast('تم الحفظ');
+}
+function delExp(id){if(!confirm('تحذف هالمصروف؟'))return;S.expenses=S.expenses.filter(x=>x.id!==id);save();closeSheet();render()}
+
+/* ---------- Supplies ---------- */
+function sup(){
+  const cats=['الكل',...SUP_CATS.filter(c=>S.items.some(i=>i.cat===c))];
+  const list=S.items.filter(i=>supFilter==='الكل'||i.cat===supFilter).sort((a,b)=>(a.qty/(a.min||1))-(b.qty/(b.min||1)));
+  if(!S.items.length)return `<div class="card"><div class="empty">ما أضفت مستلزمات بعد.<br>اضغط + وأضف الأساسيات اللي تتكرر.</div>
+    <button class="btn ghost" onclick="seedItems()">أضف قائمة مبدئية (تقدر تعدّلها)</button></div>`;
+  return `<div class="chips">${cats.map(c=>`<button class="chip ${c===supFilter?'on':''}" onclick="supFilter='${c}';render()">${c}</button>`).join('')}</div>
+  <div class="card">${list.map(i=>{const low=(+i.qty)<=(+i.min);return `
+    <div class="row"><div class="t" onclick="itemForm('${i.id}')"><div>${esc(i.name)} ${low?'<span class="tag low">قليل</span>':''}</div>
+      <small>${esc(i.cat)} · الحد الأدنى ${i.min}${i.price?' · '+fmt(i.price):''}</small></div>
+      <div class="qty"><button class="mini" onclick="useItem('${i.id}')">−</button><span>${i.qty}</span><button class="mini pri" onclick="buyForm('${i.id}')">🛒</button></div></div>`}).join('')}</div>
+  <p class="note">− لما تستخدم واحد · 🛒 لما تشتري (ينسجل في المصاريف تلقائياً)</p>`;
+}
+function itemForm(id){
+  const i=id?S.items.find(x=>x.id===id):{name:'',cat:SUP_CATS[0],qty:0,min:1,unit:'حبة',price:'',store:''};
+  openSheet(`<h2>${id?'تعديل غرض':'غرض جديد'}</h2>
+    <label>اسم الغرض</label><input id="iN" value="${esc(i.name)}" placeholder="مثلاً: مناديل">
+    <div class="two"><div><label>القسم</label><select id="iC">${SUP_CATS.map(c=>`<option ${c===i.cat?'selected':''}>${c}</option>`).join('')}</select></div>
+    <div><label>الوحدة</label><input id="iU" value="${esc(i.unit)}"></div></div>
+    <div class="two"><div><label>الموجود الحين</label><input id="iQ" type="number" inputmode="numeric" value="${i.qty}"></div>
+    <div><label>الحد الأدنى</label><input id="iM" type="number" inputmode="numeric" value="${i.min}"></div></div>
+    <div class="two"><div><label>آخر سعر (د.إ)</label><input id="iP" type="number" inputmode="decimal" step="0.01" value="${esc(i.price)}"></div>
+    <div><label>المحل</label><input id="iS" value="${esc(i.store)}"></div></div>
+    <div class="acts"><button class="btn" onclick="saveItem('${id||''}')">حفظ</button>${id?`<button class="btn red" style="width:auto" onclick="delItem('${id}')">حذف</button>`:''}</div>`);
+}
+function saveItem(id){
+  const n=document.getElementById('iN').value.trim();if(!n)return toast('اكتب اسم الغرض');
+  const o={name:n,cat:document.getElementById('iC').value,unit:document.getElementById('iU').value.trim(),qty:+document.getElementById('iQ').value||0,min:+document.getElementById('iM').value||0,price:parseFloat(document.getElementById('iP').value)||'',store:document.getElementById('iS').value.trim()};
+  if(id)Object.assign(S.items.find(x=>x.id===id),o);else S.items.push({id:uid(),...o});
+  save();closeSheet();render();
+}
+function delItem(id){if(!confirm('تحذف هالغرض؟'))return;S.items=S.items.filter(x=>x.id!==id);save();closeSheet();render()}
+function useItem(id){const i=S.items.find(x=>x.id===id);if(i.qty>0){i.qty--;save();render();if(i.qty<=i.min)toast(i.name+' قرب يخلص')}}
+function buyForm(id){
+  const i=S.items.find(x=>x.id===id);
+  openSheet(`<h2>اشتريت: ${esc(i.name)}</h2>
+    <div class="two"><div><label>الكمية</label><input id="bQ" type="number" inputmode="numeric" value="1"></div>
+    <div><label>سعر الحبة (د.إ)</label><input id="bP" type="number" inputmode="decimal" step="0.01" value="${esc(i.price)}"></div></div>
+    <label>المحل</label><input id="bS" value="${esc(i.store)}">
+    <label class="check"><input type="checkbox" id="bE" checked> سجّلها في المصاريف</label>
+    <div class="acts"><button class="btn" onclick="doBuy('${id}')">تأكيد</button></div>`);
+}
+function doBuy(id){
+  const i=S.items.find(x=>x.id===id), q=+document.getElementById('bQ').value||0, p=parseFloat(document.getElementById('bP').value)||0, st=document.getElementById('bS').value.trim();
+  if(q<=0)return toast('اكتب الكمية');
+  i.qty+=q; if(p)i.price=p; if(st)i.store=st;
+  if(document.getElementById('bE').checked&&p)S.expenses.push({id:uid(),amount:Math.round(p*q*100)/100,note:i.name+(q>1?' ×'+q:''),cat:'مستلزمات المنزل',pay:'بطاقة',date:today()});
+  save();closeSheet();render();toast('تم التحديث');
+}
+function seedItems(){
+  const base=[['مناديل','ورقيات','علبة'],['ورق حمّام','ورقيات','رول'],['سائل جلي','مطبخ','علبة'],['أكياس زبالة','مطبخ','رول'],['منظف أرضيات','تنظيف','علبة'],['معطّر','تنظيف','علبة'],['صابون يدين','حمّام','علبة'],['شامبو','حمّام','علبة'],['معجون أسنان','حمّام','حبة'],['مسحوق غسيل','غسيل','علبة'],['منعّم ملابس','غسيل','علبة'],['ورق ألمنيوم','مطبخ','رول']];
+  base.forEach(([n,c,u])=>S.items.push({id:uid(),name:n,cat:c,unit:u,qty:0,min:1,price:'',store:''}));
+  save();render();toast('عدّل الكميات الموجودة عندك');
+}
+
+/* ---------- Shopping ---------- */
+function shop(){
+  const low=lowItems();
+  if(!low.length)return '<div class="card"><div class="empty">✅ كل شي متوفر، ما تحتاج تشتري شي</div></div>';
+  const est=low.reduce((s,i)=>s+(+i.price||0)*Math.max(1,(i.min*2)-i.qty),0);
+  const by={};low.forEach(i=>{const k=i.store||'بدون محل';(by[k]=by[k]||[]).push(i)});
+  return `<div class="stat" style="margin-bottom:12px"><small>التكلفة التقريبية</small><b>${fmt(est)}</b></div>
+  ${Object.entries(by).map(([st,arr])=>`<div class="card"><h2>${esc(st)}</h2>${arr.map(i=>`
+    <div class="row"><div class="t"><div>${esc(i.name)}</div><small>عندك ${i.qty} · اقترح ${Math.max(1,(i.min*2)-i.qty)} ${esc(i.unit||'')}</small></div>
+    <button class="mini pri" onclick="buyForm('${i.id}')">اشتريت</button></div>`).join('')}</div>`).join('')}
+  <button class="btn ghost" onclick="shareList()">نسخ القائمة</button>`;
+}
+function shareList(){
+  const txt='قائمة التسوق:\n'+lowItems().map(i=>'• '+i.name+' ('+Math.max(1,(i.min*2)-i.qty)+' '+(i.unit||'')+')').join('\n');
+  if(navigator.share)navigator.share({text:txt}).catch(()=>{});else navigator.clipboard.writeText(txt).then(()=>toast('انسخت'));
+}
+
+/* ---------- Settings ---------- */
+function set(){
+  return `<div class="card"><h2>الميزانية</h2>
+    <label>الدخل الشهري (د.إ)</label><input id="sI" type="number" inputmode="decimal" value="${S.income||''}">
+    <label>ميزانية المستلزمات الشهرية (د.إ)</label><input id="sB" type="number" inputmode="decimal" value="${S.supBudget||''}">
+    <div class="acts"><button class="btn" onclick="saveSet()">حفظ</button></div></div>
+  <div class="card"><h2>الخصوصية</h2>
+    <p class="note">كل بياناتك محفوظة على جهازك بس. ما في سيرفر ولا حساب، وما أحد غيرك يشوفها.</p>
+    <button class="btn ghost" onclick="setPin()">${S.pin?'تغيير / إلغاء الرمز':'قفل التطبيق برمز'}</button></div>
+  <div class="card"><h2>النسخ الاحتياطي</h2>
+    <p class="note">إذا مسحت التطبيق أو بيانات المتصفح، تروح البيانات. خذ نسخة كل فترة واحفظها في ملفاتك.</p>
+    <div class="acts"><button class="btn ghost" onclick="exportData()">تصدير نسخة</button><button class="btn ghost" onclick="document.getElementById('imp').click()">استرجاع</button></div>
+    <input type="file" id="imp" accept=".json,application/json" style="display:none" onchange="importData(this)">
+    <div class="acts"><button class="btn ghost" onclick="exportCSV()">تصدير المصاريف CSV</button></div></div>
+  <div class="card"><button class="btn red" onclick="wipe()">مسح كل البيانات</button></div>`;
+}
+function saveSet(){S.income=+document.getElementById('sI').value||0;S.supBudget=+document.getElementById('sB').value||0;save();toast('تم الحفظ')}
+async function hash(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('masarifi:'+s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function setPin(){
+  const p=prompt(S.pin?'اكتب رمز جديد (أو خلّه فاضي عشان تلغي القفل)':'اكتب رمز من 4 أرقام أو أكثر');
+  if(p===null)return;
+  if(!p){S.pin=null;save();render();return toast('ألغيت القفل')}
+  if(!/^\d{4,8}$/.test(p))return toast('الرمز لازم 4 إلى 8 أرقام');
+  if(prompt('أعد كتابة الرمز')!==p)return toast('الرمز ما تطابق');
+  S.pin=await hash(p);save();render();toast('تم تفعيل القفل');
+}
+async function unlock(){
+  const v=document.getElementById('pinIn').value;
+  if(await hash(v)===S.pin){document.getElementById('lock').classList.remove('show');document.getElementById('pinIn').value=''}
+  else{document.getElementById('pinIn').value='';toast('الرمز غلط')}
+}
+document.getElementById('pinIn').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
+function lockIfNeeded(){if(S.pin){document.getElementById('lock').classList.add('show');setTimeout(()=>document.getElementById('pinIn').focus(),200)}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')lockIfNeeded()});
+function dl(name,data,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+function exportData(){dl('masarifi-'+today()+'.json',JSON.stringify(S,null,1),'application/json')}
+function exportCSV(){const r=[['التاريخ','البند','المبلغ','الفئة','الدفع'],...S.expenses.sort((a,b)=>a.date.localeCompare(b.date)).map(e=>[e.date,e.note,e.amount,e.cat,e.pay])];dl('expenses-'+today()+'.csv','﻿'+r.map(x=>x.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv')}
+function importData(inp){
+  const f=inp.files[0];if(!f)return;const rd=new FileReader();
+  rd.onload=()=>{try{const d=JSON.parse(rd.result);if(!Array.isArray(d.expenses))throw 0;if(!confirm('بيستبدل البيانات الحالية. تكمل؟'))return;S=Object.assign(blank(),d);save();render();toast('تم الاسترجاع')}catch(e){toast('الملف غير صالح')}};
+  rd.readAsText(f);inp.value='';
+}
+function wipe(){if(confirm('متأكد؟ بينمسح كل شي ومب ممكن ترجعه إلا من نسخة احتياطية.')&&confirm('آخر تأكيد: مسح كل البيانات؟')){S=blank();save();view='home';render()}}
+
+/* ---------- Sheet ---------- */
+function openSheet(h){document.getElementById('sheetIn').innerHTML=h;document.getElementById('sheet').classList.add('show')}
+function closeSheet(){document.getElementById('sheet').classList.remove('show')}
+
+render();lockIfNeeded();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+</script>
+</body>
+</html>
